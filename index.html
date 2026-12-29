@@ -18,8 +18,10 @@ button,.btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;m
 .pri{background:var(--blue);border-color:var(--blue);color:var(--on)}button[aria-pressed=true]{background:var(--mark);color:var(--ink);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row>*{flex:1 1 auto}
-textarea,input[type=search]{width:100%;font:16px/1.5 Literata,"Pretendard Variable",serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}textarea{min-height:76px;resize:vertical}
+textarea,input[type=search],input[type=url],input[type=text]{width:100%;font:16px/1.5 Literata,"Pretendard Variable",serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}textarea{min-height:76px;resize:vertical}
 #stage{position:sticky;top:0;z-index:5;background:#000}#stage .in{max-width:720px;margin:auto;aspect-ratio:16/9;max-height:46vh;color:#fff}#stage iframe{width:100%;height:100%;border:0;display:block}
+#cap{max-width:720px;margin:auto;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);min-height:84px;max-height:24vh;overflow:auto}#cap .en{font-size:17px;line-height:1.4;font-weight:600}#cap .soft{margin-top:3px}
+#subs{position:relative;max-height:52vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}#subs button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);font-weight:400;line-height:1.5}#subs button[aria-current=true]{background:var(--pale);box-shadow:inset 4px 0 var(--blue)}
 #pl{width:100%;height:100%;display:grid;place-content:center;text-align:center;gap:10px;padding:16px}#pl a{color:#fff}
 #ctl{background:var(--pale);padding:12px 16px 16px}#ctl .row{margin-top:8px}#ctl button{flex:1 1 0;padding-inline:4px}
 #lp{min-height:24px;font-size:14px;font-weight:600}
@@ -32,25 +34,33 @@ ol{margin:10px 0 0;padding-left:22px}li{margin-top:6px}
 #card{min-height:300px;border-radius:18px;background:light-dark(#2340e0,#243080);color:#fff;padding:26px 22px;display:grid;align-content:center;text-align:center;gap:12px;margin-top:16px}#card .big{font:600 34px/1.2 Literata,serif}#card mark{background:light-dark(#dfff3d,#4c5a00);color:light-dark(#15161a,#fff)}
 .item{border-top:1px solid var(--line);padding:14px 0;display:block;width:100%;text-align:left;border-radius:0;border-width:1px 0 0;background:none;font-weight:400;line-height:1.5}
 .item b{font-size:17px}.ok{color:var(--blue);font-weight:600;font-size:14px}.no{color:var(--soft);font-size:14px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:9}nav button{flex:1;max-width:170px;border:0;min-height:52px}nav button[aria-current=page]{color:var(--blue);box-shadow:inset 0 3px var(--blue);border-radius:0}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:9}nav button{flex:1;max-width:150px;padding-inline:4px;white-space:nowrap;border:0;min-height:52px}nav button[aria-current=page]{color:var(--blue);box-shadow:inset 0 3px var(--blue);border-radius:0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;text-align:center;z-index:10}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="stage"><div class="in"><div id="pl">영상을 준비하고 있어요</div></div></div>
+<div id="stage"><div class="in"><div id="pl">영상을 준비하고 있어요</div></div><div id="cap" hidden><p class="en" id="cap-en" lang="en"></p><p class="soft" id="cap-ko"></p></div></div>
 <main>
 <div id="v-today">
  <div id="ctl"><div id="lp" aria-live="polite">듣고 싶은 부분에서 시작과 끝을 누르면 반복돼요</div>
   <div class="row"><button id="b-back">5초 전</button><button id="b-a">시작 지정</button><button id="b-b">끝 지정</button><button id="b-stop" disabled>반복 끄기</button></div>
-  <div class="row" id="speed"></div></div>
- <section id="intro"></section><section id="vocab"></section>
+  <div class="row" id="speed"></div>
+  <div class="row" id="subctl" hidden><button id="s-prev">이전 문장</button><button id="s-loop">문장 반복</button><button id="s-next">다음 문장</button><button id="s-ko">한글 끄기</button></div></div>
+ <section id="intro"></section><section id="script" hidden><h2>전체 자막</h2><p class="soft">문장을 누르면 그 부분부터 재생돼요.</p><div id="subs"></div></section><section id="vocab"></section>
 </div>
 <div id="v-words" hidden><section><h1>단어장</h1><p class="soft" id="due"></p><div id="study"></div><h2 style="margin-top:32px">모은 단어</h2><input type="search" id="q" placeholder="단어나 뜻으로 찾기" aria-label="단어 찾기"><div id="wl"></div></section></div>
 <div id="v-hw" hidden><section id="hw"></section></div>
+<div id="v-mine" hidden><section><h1>내 영상 추가</h1><p class="soft" style="margin-top:4px">유튜브 링크와 변환한 자막, 단어장을 붙여넣으면 바로 학습할 수 있어요.</p>
+ <form id="mf0" novalidate><label for="n-u">유튜브 링크</label><input type="url" id="n-u" placeholder="https://youtu.be/..." autocomplete="off">
+ <label for="n-t">제목 (비워 두면 유튜브 제목을 써요)</label><input type="text" id="n-t" autocomplete="off">
+ <label for="n-s">자막</label><textarea id="n-s" spellcheck="false" placeholder="[00:00] English sentence. / 한글 뜻"></textarea>
+ <label for="n-v">단어장 JSON</label><textarea id="n-v" spellcheck="false" placeholder='[{"expression": "...", "meaning": "..."}]'></textarea>
+ <p id="n-e" role="alert" style="color:var(--bad);font-weight:600;margin-top:10px"></p><div class="row"><button class="pri" type="submit">영상 추가하기</button></div></form>
+ <h2 style="margin-top:32px">추가한 영상</h2><div id="ml"></div></section></div>
 <div id="v-past" hidden><section><h1>지난 학습</h1><div id="pastl" style="margin-top:14px"></div>
- <h2 style="margin-top:32px">학습 기록 백업</h2><p class="soft">단어장 진도와 숙제는 이 휴대폰에만 저장돼요. 기기를 바꾸기 전에 백업해 두세요.</p>
+ <h2 style="margin-top:32px">학습 기록 백업</h2><p class="soft">추가한 영상, 단어장 진도, 숙제는 이 휴대폰에만 저장돼요. 기기를 바꾸기 전에 백업해 두세요.</p>
  <div class="row"><button id="exp">백업 파일 저장</button><button id="impb">백업 불러오기</button></div><input type="file" id="imp" accept=".json,application/json" hidden></section></div>
 </main>
-<nav aria-label="메뉴"><button data-v="today">오늘</button><button data-v="words">단어장</button><button data-v="hw">숙제</button><button data-v="past">지난 학습</button></nav>
+<nav aria-label="메뉴"><button data-v="today">오늘</button><button data-v="words">단어장</button><button data-v="hw">숙제</button><button data-v="mine">내 영상</button><button data-v="past">지난 학습</button></nav>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -58,25 +68,30 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const KEY='eng10',GAP=[0,1,3,7,16,35];
-let S={cards:{},hw:{},dict:{},done:{},rate:1};
+let S={cards:{},hw:{},dict:{},done:{},mine:{},draft:{},rate:1};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('저장 공간이 부족해 저장하지 못했어요')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{toast('저장 공간이 부족해 저장하지 못했어요');return false}};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
-const hit=(t,w)=>w.forms.some(f=>new RegExp('(^|[^a-z])'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+'($|[^a-z])','i').test(t));
-const hl=(t,w)=>{const f=[...w.forms].sort((a,b)=>b.length-a.length).find(f=>t.toLowerCase().includes(f.toLowerCase()));if(!f)return esc(t);const i=t.toLowerCase().indexOf(f.toLowerCase());return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+f.length))+'</mark>'+esc(t.slice(i+f.length))};
+const rx=f=>new RegExp('(^|[^a-z])('+f.trim().split(/\s+/).map(x=>/^(one|someone|somebody|sb)['’]s$/i.test(x)?"(?:my|your|his|her|its|our|their|[\\w-]+['’]s)":/^(someone|somebody|something|sb|sth|~|\.\.\.|…)$/i.test(x)?'\\S+(?:\\s+\\S+){0,3}?':x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’]")).join('\\s+')+')(?=$|[^a-z])','i');
+const hit=(t,w)=>w.forms.some(f=>rx(f).test(t));
+const hl=(t,w)=>{for(const f of [...w.forms].sort((a,b)=>b.length-a.length)){const m=rx(f).exec(t);if(!m)continue;const i=m.index+m[1].length,j=i+m[2].length;return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,j))+'</mark>'+esc(t.slice(j))}return esc(t)};
 const say=t=>{if(!('speechSynthesis'in window))return toast('이 브라우저는 발음 듣기를 지원하지 않아요');P?.pauseVideo?.();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)};
 let hold=0,L=null,I=[],P=null,ready=false,loop=null,A=null,n=0,view='today';
 
 /* 영상 */
 const yt=t=>'https://www.youtube.com/watch?v='+L.video.youtubeId+'&t='+Math.floor(t||0)+'s';
 const fail=()=>{ready=false;P=null;const d=document.createElement('div');d.id='pl';d.innerHTML='<span>앱 안에서 영상을 재생하지 못했어요</span><a class="btn" style="background:none" target="_blank" rel="noopener" href="'+esc(yt())+'">유튜브에서 보기</a>';document.querySelector('#stage .in').replaceChildren(d)};
-const cc=()=>{try{P.loadModule('captions');P.setOption('captions','track',{languageCode:'en'})}catch{}};
+const cc=()=>{try{if(L.subs){P.unloadModule('captions');return}P.loadModule('captions');P.setOption('captions','track',{languageCode:'en'})}catch{}};
+/* 내 영상의 제목과 길이는 플레이어에서 채움 */
+const meta=()=>{if(!L?.mine||!ready)return;const d=P.getVideoData?.();if(d?.video_id!==L.video.youtubeId)return;const v=L.video,s=Math.round(P.getDuration?.()||0);let c=0;
+ if(!v.title&&d.title){v.title=d.title;c=1}if(!v.channel&&d.author){v.channel=d.author;c=1}if(!v.seconds&&s){v.seconds=s;c=1}
+ if(c){save();if(view==='today')head()}};
 const player=()=>{if(!window.YT?.Player)return;
  if(P&&ready){P.cueVideoById(L.video.youtubeId);return}
  if(P)return;
  P=new YT.Player('pl',{width:'100%',height:'100%',videoId:L.video.youtubeId,playerVars:{cc_load_policy:1,cc_lang_pref:'en',hl:'en',playsinline:1,rel:0,origin:location.origin},
- events:{onReady:()=>{ready=true;P.setPlaybackRate(S.rate);if(P.getVideoData?.().video_id!==L.video.youtubeId)P.cueVideoById(L.video.youtubeId)},onError:fail,onStateChange:e=>{if(e.data===1){cc();P.setPlaybackRate(S.rate)}if(e.data===0&&loop){P.seekTo(loop.a,true);P.playVideo()}}}})};
+ events:{onReady:()=>{ready=true;meta();P.setPlaybackRate(S.rate);if(P.getVideoData?.().video_id!==L.video.youtubeId)P.cueVideoById(L.video.youtubeId)},onError:fail,onStateChange:e=>{meta();if(e.data===1){cc();P.setPlaybackRate(S.rate)}if(e.data===0&&loop){P.seekTo(loop.a,true);P.playVideo()}}}})};
 window.onYouTubeIframeAPIReady=()=>{if(L)player()};
 const api=()=>{if(window.YT?.Player)return player();if($('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();fail()};document.head.append(s)};
 const setLoop=(a,b,name)=>{loop={a,b,name};n=1;hold=Date.now()+1500;P.seekTo(a,true);P.playVideo();showLoop()};
@@ -93,17 +108,71 @@ const speeds=()=>$('speed').innerHTML=[.5,.75,1,1.25].map(r=>`<button data-r="${
 $('speed').onclick=e=>{const r=+e.target.dataset?.r;if(!r)return;S.rate=r;save();speeds();if(ready)P.setPlaybackRate(r)};
 
 /* 오늘 */
-const today=()=>{const v=L.video;
- $('intro').innerHTML=`<p class="soft">${L.id===day()?'오늘의 영상':esc(L.id)+' 학습'} · ${esc(L.topic)} · ${esc(L.level)} · ${mm(v.seconds)}</p><h1 class="en" style="margin-top:6px">${esc(v.title)}</h1><p class="soft" style="margin-top:4px">${esc(v.speaker)} · ${esc(v.channel)}</p><p style="margin-top:14px">${esc(L.why)}</p>
- <div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(v.transcriptUrl)}">전체 대본 보기</a><a class="btn" target="_blank" rel="noopener" href="${esc(yt())}">유튜브에서 열기</a></div>
- <h2 style="margin-top:28px">들으면서 답을 찾아보세요</h2><ol>${L.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`;
- $('vocab').innerHTML=`<h2>오늘의 단어 5개</h2><p class="soft">단어장에 자동으로 추가됐어요. 레벨은 추정치예요.</p>`+L.vocab.map((w,i)=>`<div class="word"><h3><span>${esc(w.word)}</span></h3><p class="soft">/${esc(w.ipa)}/ · ${esc(w.pos)} · ${esc(w.level)}</p><p class="ko">${esc(w.ko)}</p><p style="margin-top:6px">${esc(w.note)}</p><div class="chips">${w.colloc.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
- <p class="ex en">${hl(w.example,w)}</p><p class="soft">${esc(w.exampleKo)}</p>
+const title=v=>v.title||'제목 없는 영상';
+const head=()=>{const v=L.video;
+ $('intro').innerHTML=`<p class="soft">${[L.mine?'내 영상':L.id===day()?'오늘의 영상':L.id+' 학습',L.topic,L.level,v.seconds?mm(v.seconds):''].filter(Boolean).map(esc).join(' · ')}</p><h1 class="en" style="margin-top:6px">${esc(title(v))}</h1><p class="soft" style="margin-top:4px">${[v.speaker,v.channel].filter(Boolean).map(esc).join(' · ')}</p>${L.why?`<p style="margin-top:14px">${esc(L.why)}</p>`:''}
+ <div class="row">${v.transcriptUrl?`<a class="btn" target="_blank" rel="noopener" href="${esc(v.transcriptUrl)}">전체 대본 보기</a>`:''}<a class="btn" target="_blank" rel="noopener" href="${esc(yt())}">유튜브에서 열기</a>${L.mine?'<button data-latest>오늘의 영상 보기</button>':''}</div>
+ ${L.questions?.length?`<h2 style="margin-top:28px">들으면서 답을 찾아보세요</h2><ol>${L.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}`};
+$('intro').onclick=async e=>{if(!e.target.closest('[data-latest]'))return;try{await openL(latest());show('today')}catch{toast('학습 내용을 불러오지 못했어요')}};
+const today=()=>{head();subs();
+ $('vocab').innerHTML=`<h2>${L.mine?'핵심 표현':'오늘의 단어'} ${L.vocab.length}개</h2><p class="soft">단어장에 자동으로 추가됐어요.${L.mine?'':' 레벨은 추정치예요.'}</p>`+L.vocab.map((w,i)=>`<div class="word"><h3><span>${esc(w.word)}</span></h3>${w.ipa?`<p class="soft">/${esc(w.ipa)}/ · ${esc(w.pos)} · ${esc(w.level)}</p>`:''}<p class="ko">${esc(w.ko)}</p><p style="margin-top:6px">${esc(w.note)}</p>${w.colloc?.length?`<div class="chips">${w.colloc.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
+ ${w.source?`<p class="soft" style="margin-top:12px">영상 속 문장 (${mm(w.start)})</p><p class="en">${hl(w.source,w)}</p>`:''}${(w.examples||[w.example]).filter(Boolean).map(x=>`<p class="ex en">${hl(x,w)}</p>`).join('')}${w.exampleKo?`<p class="soft">${esc(w.exampleKo)}</p>`:''}
  <div class="row"><button class="pri" data-loop="${i}" aria-pressed="false">영상 속 문장 반복</button><button data-say="${i}">발음과 예문 듣기</button></div>
- <label for="d${i}">영상 속 문장 받아쓰기 (${mm(w.start)})</label><textarea id="d${i}" data-d="${i}" lang="en" autocapitalize="sentences" spellcheck="false" placeholder="자막을 보며 이 단어가 나온 문장을 적어 두세요">${esc(S.dict[L.id+'/'+w.word]||'')}</textarea></div>`).join('')+`<button class="pri" style="width:100%" id="gohw">숙제하러 가기</button>`;
+ ${L.mine?'':`<label for="d${i}">영상 속 문장 받아쓰기 (${mm(w.start)})</label><textarea id="d${i}" data-d="${i}" lang="en" autocapitalize="sentences" spellcheck="false" placeholder="자막을 보며 이 단어가 나온 문장을 적어 두세요">${esc(S.dict[L.id+'/'+w.word]||'')}</textarea>`}</div>`).join('')+`<button class="pri" style="width:100%" id="gohw">숙제하러 가기</button>`;
  $('gohw').onclick=()=>show('hw');showLoop()};
 $('vocab').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.loop){const w=L.vocab[b.dataset.loop];if(loop?.name===w.word){stop();P?.pauseVideo?.();return}if(!ready){if(!P)window.open(yt(w.start),'_blank','noopener');else need();return}window.speechSynthesis?.cancel();setLoop(w.start,w.end,w.word)}if(b.dataset.say){const w=L.vocab[b.dataset.say];say(w.word+'. '+w.example)}};
 $('vocab').oninput=e=>{const i=e.target.dataset.d;if(i===undefined)return;S.dict[L.id+'/'+L.vocab[i].word]=e.target.value;save()};
+
+/* 싱크 자막 (내 영상) */
+let li=-1,touched=0;
+const subs=()=>{const on=!!L.subs?.length;for(const k of['cap','subctl','script'])$(k).hidden=!on;li=-1;if(!on){$('subs').replaceChildren();return}
+ const k=!S.noKo;$('s-ko').textContent=k?'한글 끄기':'한글 켜기';$('cap-ko').hidden=!k;
+ $('subs').innerHTML=L.subs.map((x,i)=>`<button data-l="${i}"><span class="soft">${mm(x.t)}</span> <span class="en" lang="en">${esc(x.en)}</span>${k&&x.ko?`<br><span class="soft">${esc(x.ko)}</span>`:''}</button>`).join('');line(0)};
+const line=i=>{if(i===li)return;$('subs').children[li]?.removeAttribute('aria-current');li=i;const x=L.subs[i],b=$('subs').children[i],box=$('subs');$('cap-en').textContent=x.en;$('cap-ko').textContent=x.ko;$('cap').scrollTop=0;b.setAttribute('aria-current','true');if(Date.now()-touched>4000)box.scrollTop=b.offsetTop-box.clientHeight/3};
+const jump=i=>{i=Math.max(0,Math.min(L.subs.length-1,i));const t=L.subs[i].t;if(!ready){if(!P)window.open(yt(t),'_blank','noopener');else need();return}window.speechSynthesis?.cancel();stop();P.seekTo(t,true);P.playVideo();line(i)};
+const endOf=(ls,i)=>i+1<ls.length?Math.max(ls[i+1].t+.5,ls[i].t+1.5):ls[i].t+8;
+setInterval(()=>{if(!L?.subs?.length||!ready||view!=='today'||P.getVideoData?.().video_id!==L.video.youtubeId)return;const t=P.getCurrentTime()+.3;let i=L.subs.findLastIndex(x=>x.t<=t);if(loop&&i>0&&L.subs[i].t<loop.b&&L.subs[i].t>=loop.b-.5)i--;line(Math.max(0,i))},200);
+$('subs').onclick=e=>{const b=e.target.closest('[data-l]');if(b)jump(+b.dataset.l)};
+$('subs').ontouchmove=$('subs').onwheel=()=>{touched=Date.now()};
+$('s-prev').onclick=()=>jump(li-1);$('s-next').onclick=()=>jump(li+1);
+$('s-loop').onclick=()=>{if(need())setLoop(L.subs[li].t,endOf(L.subs,li),'문장')};
+$('s-ko').onclick=()=>{S.noKo=!S.noKo;save();const i=li;subs();line(i)};
+
+/* 내 영상 추가 */
+const sec=t=>{const p=String(t??'').match(/\d+/g);return p?p.slice(0,3).reduce((a,x)=>a*60+ +x,0):0};
+const vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})(?![\w-])/)||u.trim().match(/^([\w-]{11})$/)||[])[1];
+const parseSubs=t=>{const out=[];for(const raw of t.split(/\r?\n/)){const l=raw.trim();if(!l||l.startsWith('```'))continue;const m=l.match(/^\[?(\d{1,3}(?::\d{2}){1,2})\]?\s*(.+)$/);if(m)out.push({t:sec(m[1]),x:m[2]});else if(out.length&&!/^\d+\.\s|^#/.test(l))out.at(-1).x+=' '+l}
+ return out.map(({t,x})=>{const m=x.match(/^(.*?)\s*\/\s*([^/]*[가-힣].*)$/);return{t,en:(m?m[1]:x).trim(),ko:m?m[2].trim():''}}).filter(x=>x.en).sort((a,b)=>a.t-b.t)};
+const forms=(e,texts)=>{const b=e.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim().replace(/^(to|be) (?=\S)/i,'')||e,[h,...r]=b.split(' '),tail=r.length?' '+r.join(' '):'',f=new Set([b]);
+ if(/^[a-z]{2,}$/i.test(h)){const c=h.slice(0,-1),z=h.at(-1);for(const x of[h+'s',h+'es',h+'ed',h+'ing',h+z+'ing',h+z+'ed',...(z==='e'?[h+'d',c+'ing']:[]),...(z==='y'?[c+'ies',c+'ied']:[])])f.add(x+tail);
+  if(r.length)for(const t of texts){const m=new RegExp("([a-z]+)\\s+"+rx(r.join(' ')).source.replace('(^|[^a-z])',''),'i').exec(t);if(m&&(r.length>1||m[1][0].toLowerCase()===h[0].toLowerCase()))f.add(m[1]+tail)}}
+ return[...f]};
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const build=(u,t,st,vt)=>{const id=vid(u);if(!id)throw Error('유튜브 링크를 확인해 주세요');
+ const re=/\[\s*\{[\s\S]*\}\s*\]/,all=[vt,st].find(x=>re.test(x)),ls=parseSubs([st,vt].map(x=>x.replace(re,'')).join('\n'));
+ if(!ls.length)throw Error('자막을 찾지 못했어요. 각 줄이 [00:00]처럼 시간으로 시작해야 해요');
+ if(!all)throw Error('단어장 JSON을 찾지 못했어요. [ 부터 ] 까지 모두 붙여넣어 주세요');
+ let js;try{js=JSON.parse(all.match(re)[0].replace(/\u00a0/g,' '))}catch{throw Error('단어장 JSON 형식이 맞지 않아요. 코드 블록 전체를 다시 복사해 주세요')}
+ const str=x=>typeof x==='string'?x.trim():'',seenW=new Set(),vocab=[];
+ for(const o of js){const word=str(o?.expression),ko=str(o?.meaning);if(!word||!ko)throw Error('단어장에 expression이나 meaning이 빠진 항목이 있어요');if(seenW.has(word))continue;seenW.add(word);
+  const source=str(o.sourceSentence),examples=(Array.isArray(o.examples)?o.examples:[]).map(str).filter(Boolean),q=norm(source),ts=sec(o.timestamp);
+  let i=q?ls.findIndex(x=>norm(x.en).includes(q)):-1;if(i<0)i=Math.max(0,ls.findLastIndex(x=>x.t<=ts));
+  vocab.push({word,ko,note:str(o.nuance),source,examples,example:examples[0]||source,forms:forms(word,[source,...examples]),start:ls[i].t,end:endOf(ls,i),homework:'이 표현을 넣어 내 상황에 맞는 문장을 써 보세요.'})}
+ return{id:'my-'+id,mine:true,added:Date.now(),video:{youtubeId:id,title:t.trim()},subs:ls,vocab,finalTask:`이 영상의 표현을 ${Math.min(3,vocab.length)}개 이상 넣어, 영상 내용에 대한 내 생각을 4~5문장으로 써 보세요.`}};
+const F={u:'n-u',t:'n-t',s:'n-s',v:'n-v'};
+const mine=()=>{for(const k in F)$(F[k]).value=S.draft[k]||'';$('n-e').textContent='';
+ $('ml').innerHTML=Object.values(S.mine).sort((a,b)=>b.added-a.added).map(l=>`<div style="display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)"><button class="item" style="border:0;flex:1" data-id="${esc(l.id)}"><b class="en">${esc(title(l.video))}</b>${S.done[l.id]?' <span class="ok">숙제 완료</span>':''}<br><span class="soft">문장 ${l.subs.length}개 · 표현 ${l.vocab.length}개</span></button><button data-del="${esc(l.id)}">삭제</button></div>`).join('')||'<p class="soft" style="margin-top:12px">아직 추가한 영상이 없어요.</p>'};
+$('mf0').oninput=()=>{for(const k in F)S.draft[k]=$(F[k]).value;save()};
+const drop=(id,keep=[])=>{for(const m of['cards','dict'])for(const k of Object.keys(S[m]))if(k.startsWith(id+'/')&&!keep.includes(k.slice(id.length+1)))delete S[m][k]};
+$('mf0').onsubmit=async e=>{e.preventDefault();let l;try{l=build(...Object.values(F).map(k=>$(k).value))}catch(x){$('n-e').textContent=x.message;return}
+ const old=JSON.stringify(S),was=S.mine[l.id];if(was&&!l.video.title)l.video=was.video;
+ if(was&&was.vocab.map(w=>w.word).join('\n')!==l.vocab.map(w=>w.word).join('\n')){delete S.done[l.id];const h=S.hw[l.id];if(h){const n={f:h.f};l.vocab.forEach((w,i)=>{const j=was.vocab.findIndex(x=>x.word===w.word);if(j>=0)n[i]=h[j]});S.hw[l.id]=n}}
+ drop(l.id,l.vocab.map(w=>w.word));S.mine[l.id]=l;S.draft={};if(!save()){S=JSON.parse(old);$('n-e').textContent='저장 공간이 부족해요. 안 보는 영상을 삭제한 뒤 다시 시도해 주세요';return}
+ await openL(l.id);show('today');toast(was?'영상을 새 내용으로 바꿨어요':'영상을 추가했어요')};
+$('ml').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id){await openL(b.dataset.id);show('today');return}
+ const id=b.dataset.del;if(!id||!confirm('이 영상과 단어, 숙제를 모두 삭제할까요?'))return;
+ if(L.id===id)try{await openL(latest())}catch{toast('인터넷에 연결한 뒤 다시 삭제해 주세요');return}
+ drop(id);for(const m of['mine','hw','done'])delete S[m][id];save();mine();toast('영상을 삭제했어요')};
 
 /* 단어장 */
 const addCards=l=>{for(const w of l.vocab){const k=l.id+'/'+w.word;S.cards[k]={box:0,due:day(),...S.cards[k],w}}save()};
@@ -112,21 +181,21 @@ const words=()=>{const due=Object.keys(S.cards).filter(k=>S.cards[k].due<=day())
  $('due').textContent=due.length?`오늘 복습할 단어 ${due.length}개`:`모은 단어 ${Object.keys(S.cards).length}개`;
  if(!due.includes(cur)){cur=due[0]||null;open=false}
  if(!cur){const nx=Object.values(S.cards).map(c=>c.due).sort()[0];$('study').innerHTML=`<div id="card"><p class="big" style="font-family:inherit;font-size:24px">오늘 복습을 마쳤어요</p><p>${nx?'다음 복습은 '+esc(nx):'영상을 열면 단어가 쌓여요'}</p></div>`}
- else{const w=S.cards[cur].w,d=S.dict[cur];$('study').innerHTML=`<div id="card"><p class="big">${esc(w.word)}</p>${open?`<p style="font-weight:700;font-size:18px">${esc(w.ko)}</p><p class="en">${hl(w.example,w)}</p>${d?`<p class="en" style="border-top:1px solid #ffffff66;padding-top:12px">${hl(d,w)}</p>`:''}`:'<p>뜻과 예문을 먼저 떠올려 보세요</p>'}</div><div class="row">${open?'<button id="c-no">다시 볼래요</button><button id="c-ok" class="pri">외웠어요</button>':'<button id="c-say">발음 듣기</button><button id="c-open" class="pri">뜻 보기</button>'}</div>`;
+ else{const w=S.cards[cur].w,d=S.dict[cur]||w.source;$('study').innerHTML=`<div id="card"><p class="big">${esc(w.word)}</p>${open?`<p style="font-weight:700;font-size:18px">${esc(w.ko)}</p><p class="en">${hl(w.example,w)}</p>${d?`<p class="en" style="border-top:1px solid #ffffff66;padding-top:12px">${hl(d,w)}</p>`:''}`:'<p>뜻과 예문을 먼저 떠올려 보세요</p>'}</div><div class="row">${open?'<button id="c-no">다시 볼래요</button><button id="c-ok" class="pri">외웠어요</button>':'<button id="c-say">발음 듣기</button><button id="c-open" class="pri">뜻 보기</button>'}</div>`;
   const rate=ok=>{const c=S.cards[cur];c.box=ok?Math.min(c.box+1,5):0;c.due=ok?day(GAP[c.box]):day();if(!ok){const i=due.indexOf(cur);cur=due[(i+1)%due.length]}else cur=null;open=false;save();words()};
   if(open){$('c-no').onclick=()=>rate(false);$('c-ok').onclick=()=>rate(true)}else{$('c-say').onclick=()=>say(w.word);$('c-open').onclick=()=>{open=true;words()}}}
  list()};
 const list=()=>{const q=$('q').value.trim().toLowerCase(),ks=Object.keys(S.cards).sort().reverse().filter(k=>!q||(S.cards[k].w.word+S.cards[k].w.ko).toLowerCase().includes(q));
- $('wl').innerHTML=ks.map(k=>{const c=S.cards[k];return`<div class="item"><b class="en">${esc(c.w.word)}</b> <span class="soft">${c.box}/5단계 · ${c.due<=day()?'오늘 복습':esc(c.due)}</span><br>${esc(c.w.ko)}<br><span class="en">${hl(c.w.example,c.w)}</span>${S.dict[k]?`<br><span class="soft">영상 속 문장</span> <span class="en">${hl(S.dict[k],c.w)}</span>`:''}</div>`}).join('')||'<p class="soft" style="margin-top:12px">찾는 단어가 없어요.</p>'};
+ $('wl').innerHTML=ks.map(k=>{const c=S.cards[k];return`<div class="item"><b class="en">${esc(c.w.word)}</b> <span class="soft">${c.box}/5단계 · ${c.due<=day()?'오늘 복습':esc(c.due)}</span><br>${esc(c.w.ko)}<br><span class="en">${hl(c.w.example,c.w)}</span>${S.dict[k]||c.w.source?`<br><span class="soft">영상 속 문장</span> <span class="en">${hl(S.dict[k]||c.w.source,c.w)}</span>`:''}</div>`}).join('')||'<p class="soft" style="margin-top:12px">찾는 단어가 없어요.</p>'};
 $('q').oninput=list;
 
 /* 숙제 */
 const ans=()=>S.hw[L.id]||(S.hw[L.id]={});
 const judge=i=>{const t=(ans()[i]||'').trim(),w=L.vocab[i],c=t?t.split(/\s+/).length:0;if(!t)return[0,''];
- if(i==='f'){const u=L.vocab.filter(w=>hit(t,w)).length;return[u>=3&&c>=30,`오늘 단어 ${u}개 · ${c}단어${u<3?' · 3개 이상 넣어 주세요':c<30?' · 조금 더 길게 써 보세요':' · 좋아요'}`]}
+ if(i==='f'){const u=L.vocab.filter(w=>hit(t,w)).length,g=Math.min(3,L.vocab.length);return[u>=g&&c>=30,`${L.mine?'핵심 표현':'오늘 단어'} ${u}개 · ${c}단어${u<g?` · ${g}개 이상 넣어 주세요`:c<30?' · 조금 더 길게 써 보세요':' · 좋아요'}`]}
  if(!hit(t,w))return[0,`‘${w.word}’가 아직 없어요`];return c<6?[0,'여섯 단어 이상으로 써 보세요']:[1,'단어를 넣어 완성했어요']};
-const mark=()=>{const ks=[0,1,2,3,4,'f'];let k=0;for(const i of ks){const[o,m]=judge(i),e=$('m'+i);e.textContent=m;e.className=o?'ok':'no';k+=!!o}$('hs').textContent=`6개 중 ${k}개 완성`;if(k===6&&!S.done[L.id]){S.done[L.id]=day();save();toast('숙제를 모두 마쳤어요')}};
-const hw=()=>{const a=ans();$('hw').innerHTML=`<p class="soft">${esc(L.id)} · ${esc(L.video.title)}</p><h1>문장 만들기 숙제</h1><p class="soft" id="hs"></p>`+L.vocab.map((w,i)=>`<label for="h${i}"><mark class="en">${esc(w.word)}</mark> <span class="soft">${esc(w.ko)}</span></label><p>${esc(w.homework)}</p><textarea id="h${i}" data-h="${i}" lang="en">${esc(a[i]||'')}</textarea><p id="m${i}"></p>`).join('')+`<label for="hf">마무리 글쓰기</label><p>${esc(L.finalTask)}</p><textarea id="hf" data-h="f" lang="en" style="min-height:170px">${esc(a.f||'')}</textarea><p id="mf"></p><div class="row"><button class="pri" id="fb">Claude에게 첨삭 받기</button></div><p class="soft" style="margin-top:8px">앱은 단어 사용과 길이만 확인해요. 문법과 자연스러움은 공유 창에서 Claude를 골라 첨삭받으세요.</p>`;
+const mark=()=>{const ks=[...L.vocab.keys(),'f'];let k=0;for(const i of ks){const[o,m]=judge(i),e=$('m'+i);e.textContent=m;e.className=o?'ok':'no';k+=!!o}$('hs').textContent=`${ks.length}개 중 ${k}개 완성`;if(k===ks.length&&!S.done[L.id]){S.done[L.id]=day();save();toast('숙제를 모두 마쳤어요')}};
+const hw=()=>{const a=ans();$('hw').innerHTML=`<p class="soft">${L.mine?'내 영상':esc(L.id)} · ${esc(title(L.video))}</p><h1>문장 만들기 숙제</h1><p class="soft" id="hs"></p>`+L.vocab.map((w,i)=>`<label for="h${i}"><mark class="en">${esc(w.word)}</mark> <span class="soft">${esc(w.ko)}</span></label><p>${esc(w.homework)}</p><textarea id="h${i}" data-h="${i}" lang="en">${esc(a[i]||'')}</textarea><p id="m${i}"></p>`).join('')+`<label for="hf">마무리 글쓰기</label><p>${esc(L.finalTask)}</p><textarea id="hf" data-h="f" lang="en" style="min-height:170px">${esc(a.f||'')}</textarea><p id="mf"></p><div class="row"><button class="pri" id="fb">Claude에게 첨삭 받기</button></div><p class="soft" style="margin-top:8px">앱은 단어 사용과 길이만 확인해요. 문법과 자연스러움은 공유 창에서 Claude를 골라 첨삭받으세요.</p>`;
  mark();$('fb').onclick=feedback};
 $('hw').oninput=e=>{const i=e.target.dataset.h;if(i===undefined)return;ans()[i]=e.target.value;save();mark()};
 const feedback=async()=>{const a=ans(),r=L.vocab.map((w,i)=>a[i]?.trim()?`[${w.word}] 과제: ${w.homework}\n${a[i].trim()}`:'').filter(Boolean);if(a.f?.trim())r.push(`[마무리 글쓰기] 과제: ${L.finalTask}\n${a.f.trim()}`);if(!r.length)return toast('먼저 문장을 하나 이상 써 주세요');
@@ -139,15 +208,15 @@ const past=()=>{$('pastl').innerHTML=I.map(l=>`<button class="item" data-id="${e
 $('pastl').onclick=async e=>{const b=e.target.closest('[data-id]');if(!b)return;try{await openL(b.dataset.id);show('today')}catch{toast('학습 내용을 불러오지 못했어요')}};
 $('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='english-10min-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $('impb').onclick=()=>$('imp').click();
-$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d.cards||!d.hw)throw 0;for(const k of['cards','hw','dict','done'])S[k]={...S[k],...d[k]};save();today();past();toast('백업을 불러왔어요')}catch{toast('이 앱의 백업 파일이 아니에요')}};
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!d.cards||!d.hw)throw 0;for(const k of['cards','hw','dict','done','mine'])S[k]={...S[k],...d[k]};save();today();past();toast('백업을 불러왔어요')}catch{toast('이 앱의 백업 파일이 아니에요')}};
 
-const show=v=>{view=v;for(const k of['today','words','hw','past'])$('v-'+k).hidden=k!==v;$('stage').hidden=v!=='today';if(v!=='today'){P?.pauseVideo?.()}document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({today,words,hw,past})[v]();scrollTo(0,0)};
+const show=v=>{view=v;for(const k of['today','words','hw','mine','past'])$('v-'+k).hidden=k!==v;$('stage').hidden=v!=='today';if(v!=='today'){P?.pauseVideo?.()}document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({today,words,hw,mine,past})[v]();scrollTo(0,0)};
 document.querySelector('nav').onclick=e=>{const v=e.target.dataset?.v;if(v&&L)show(v)};
-const openL=async id=>{const l=await get('data/lessons/'+id+'.json');loop=null;A=null;L=l;addCards(l);api()};
+const openL=async id=>{const l=S.mine[id]||await get('data/lessons/'+id+'.json');loop=null;A=null;L=l;addCards(l);api()};
 const latest=()=>(I.find(l=>l.id<=day())||I.at(-1))?.id;
 const boot=async()=>{speeds();try{I=await get('data/index.json');await openL(latest());show('today')}catch{$('pl').textContent='학습 내용을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}};
 /* 앱을 켜 둔 채 날이 바뀌면 새 영상으로 */
-let seen=day();document.addEventListener('visibilitychange',async()=>{if(document.hidden||day()===seen)return;try{I=await get('data/index.json');const id=latest();if(id===day())seen=day();if(id!==L?.id){await openL(id);show('today');toast('오늘의 새 영상이 도착했어요')}}catch{}});
+let seen=day();document.addEventListener('visibilitychange',async()=>{if(document.hidden||L?.mine||view==='mine'||day()===seen)return;try{I=await get('data/index.json');const id=latest();if(id===day())seen=day();if(id!==L?.id){await openL(id);show('today');toast('오늘의 새 영상이 도착했어요')}}catch{}});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.();boot();
 }
 </script></body></html>
