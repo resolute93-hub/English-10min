@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-29",
+  "topic": "과학·기술",
+  "level": "C1",
+  "video": {
+    "youtubeId": "6eYEi9tN6Og",
+    "title": "We’ve Solved Many Medical Mysteries. Where Are the Cures?",
+    "speaker": "Saloni Dattani",
+    "channel": "TED",
+    "seconds": 675,
+    "transcriptUrl": "https://www.ted.com/talks/saloni_dattani_we_ve_solved_many_medical_mysteries_where_are_the_cures"
+  },
+  "why": "의학 기술은 크게 발전했는데 왜 많은 병이 아직 치료되지 않는지, 자금과 제도, 인센티브의 문제로 풀어 봅니다. 말라리아 백신, 소아 백혈병, 에볼라 백신 사례를 통해 정책과 경제를 논할 때 쓰기 좋은 표현을 익힐 수 있습니다.",
+  "questions": [
+    "연사가 새 말라리아 백신 소식을 알고 나서 축하할 일이 아니라고 느낀 이유는 무엇인가요?",
+    "‘advanced market commitment’는 어떤 방식으로 기업의 백신 개발을 이끌어 내나요?",
+    "에볼라 백신 시험에서 과학자들이 고안한 ‘ring vaccination’은 어떤 방법이었나요?"
+  ],
+  "vocab": [
+    {
+      "word": "sporadic",
+      "forms": [
+        "sporadic",
+        "sporadically"
+      ],
+      "ipa": "spəˈrædɪk",
+      "pos": "adjective",
+      "level": "C1",
+      "ko": "산발적인, 이따금 일어나는",
+      "note": "규칙 없이 띄엄띄엄 일어난다는 뜻입니다. occasional보다 간격이 불규칙하고 예측하기 어렵다는 느낌이 강하며, 사건·폭력·감염 사례 등을 말할 때 자주 씁니다.",
+      "colloc": [
+        "sporadic outbreaks",
+        "sporadic attempts to"
+      ],
+      "start": 73,
+      "end": 85,
+      "example": "After the storm, the town had only sporadic internet access for nearly a week.",
+      "exampleKo": "폭풍이 지나간 뒤 그 마을은 거의 일주일 동안 인터넷이 띄엄띄엄 연결될 뿐이었다.",
+      "homework": "꾸준히 하려 했지만 띄엄띄엄 하게 된 습관 하나를 sporadic을 넣어 설명해 보세요."
+    },
+    {
+      "word": "in the first place",
+      "forms": [
+        "in the first place"
+      ],
+      "ipa": "ɪn ðə ˈfɝːst ˈpleɪs",
+      "pos": "phrase",
+      "level": "C1",
+      "ko": "애초에, 처음부터",
+      "note": "어떤 일이 시작된 원래 이유나 전제를 짚을 때 씁니다. 순서를 나열하는 firstly와 달리, 말끝에 붙어 ‘애초에 왜 그랬는지’를 따지거나 강조하는 경우가 많습니다.",
+      "colloc": [
+        "why did you agree in the first place",
+        "never should have happened in the first place"
+      ],
+      "start": 345,
+      "end": 354,
+      "example": "If the contract was so unfair, why did you sign it in the first place?",
+      "exampleKo": "계약이 그렇게 불공정했다면 애초에 왜 서명했어요?",
+      "homework": "실패한 프로젝트를 돌아보며 애초에 무엇을 다르게 했어야 했는지 in the first place를 넣어 써 보세요."
+    },
+    {
+      "word": "at scale",
+      "forms": [
+        "at scale"
+      ],
+      "ipa": "æt ˈskeɪl",
+      "pos": "phrase",
+      "level": "C2",
+      "ko": "대규모로, 규모를 키워서",
+      "note": "시험 단계를 넘어 많은 양이나 넓은 범위로 실행한다는 뜻의 비즈니스·기술 표현입니다. on a large scale보다 짧고, ‘규모 있게 운영 가능한 상태’라는 뉘앙스가 있습니다.",
+      "colloc": [
+        "produce at scale",
+        "deploy at scale"
+      ],
+      "start": 355,
+      "end": 366,
+      "example": "The startup's recipe works in a small kitchen, but nobody knows yet whether it can be made at scale.",
+      "exampleKo": "그 스타트업의 조리법은 작은 주방에서는 통하지만, 대량 생산이 가능할지는 아직 아무도 모른다.",
+      "homework": "회사에서 시범 운영 중인 제도를 전사로 넓힐 때 생길 문제를 at scale을 넣어 써 보세요."
+    },
+    {
+      "word": "hard to stomach",
+      "forms": [
+        "hard to stomach",
+        "harder to stomach",
+        "difficult to stomach"
+      ],
+      "ipa": "hɑːrd tə ˈstʌmək",
+      "pos": "idiom",
+      "level": "C2",
+      "ko": "받아들이기 힘든, 참기 어려운",
+      "note": "stomach가 동사로 ‘견디다, 받아들이다’라는 뜻으로 쓰인 표현입니다. 사실이나 결정이 불쾌하거나 부당하게 느껴질 때 쓰며, can’t stomach처럼 부정문으로도 자주 씁니다.",
+      "colloc": [
+        "find something hard to stomach",
+        "a hard truth to stomach"
+      ],
+      "start": 593,
+      "end": 601,
+      "example": "Losing the final on a referee's mistake was hard to stomach for the whole team.",
+      "exampleKo": "심판의 실수로 결승에서 진 것은 팀 전체가 받아들이기 힘들었다.",
+      "homework": "최근 뉴스나 회사 결정 중 받아들이기 어려웠던 일을 hard to stomach를 넣어 설명해 보세요."
+    },
+    {
+      "word": "persist",
+      "forms": [
+        "persist",
+        "persists",
+        "persisted",
+        "persisting"
+      ],
+      "ipa": "pɚˈsɪst",
+      "pos": "verb",
+      "level": "C1",
+      "ko": "끈질기게 계속하다; (상태가) 지속되다",
+      "note": "사람이 주어면 어려움이나 반대에도 굽히지 않고 계속한다는 뜻이고, 증상·문제가 주어면 사라지지 않고 계속된다는 뜻입니다. 대상을 말할 때는 persist in/with를 씁니다.",
+      "colloc": [
+        "persist in doing",
+        "if the symptoms persist"
+      ],
+      "start": 648,
+      "end": 655,
+      "example": "She persisted with her application even after two rejections, and the third time she got the grant.",
+      "exampleKo": "그녀는 두 번 떨어진 뒤에도 끈질기게 지원했고, 세 번째에 연구비를 받았다.",
+      "homework": "포기하고 싶었지만 끝까지 해낸 경험을 persist를 넣어 과거 시제로 써 보세요."
+    }
+  ],
+  "finalTask": "오늘 단어 중 3개 이상을 넣어, 기술이 있어도 잘 풀리지 않는 사회 문제 하나를 골라 그 이유와 해결책을 4~5문장으로 써 보세요."
+}
