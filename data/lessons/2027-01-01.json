@@ -1,0 +1,146 @@
+{
+  "id": "2027-01-01",
+  "topic": "비즈니스·경제",
+  "level": "C1",
+  "video": {
+    "youtubeId": "bOYrhStFEAA",
+    "title": "Why Your Best Investment Choice Is to Go Clean",
+    "speaker": "Emmanuel Lagarrigue",
+    "channel": "TED",
+    "seconds": 593,
+    "transcriptUrl": "https://www.ted.com/talks/emmanuel_lagarrigue_why_your_best_investment_choice_is_to_go_clean"
+  },
+  "why": "투자회사 파트너인 연사가 전기버스와 독일의 난방 사업을 예로 들어, 친환경은 비싸다는 통념에 반박하고 수익을 내는 사업 모델을 설명합니다. 투자, 비용, 사업 전략을 이야기할 때 두루 쓸 수 있는 표현을 익힐 수 있습니다.",
+  "questions": [
+    "전기버스는 디젤버스보다 비싼데도 버스 운영사의 부담이 늘지 않게 하는 방법은 무엇인가요?",
+    "연사는 소프트웨어 기업에 통하던 투자 방식이 기후 기술 기업에는 왜 잘 맞지 않는다고 말하나요?",
+    "독일에서 난방을 전기로 바꾸려던 스타트업들은 어떤 어려움을 겪었고, 연사가 제시한 대안은 무엇인가요?"
+  ],
+  "vocab": [
+    {
+      "word": "tangible",
+      "forms": [
+        "tangible",
+        "tangibly"
+      ],
+      "ipa": "ˈtændʒəbəl",
+      "pos": "adjective",
+      "level": "C1",
+      "ko": "(효과·증거 등이) 눈에 보이는, 실질적인; 만질 수 있는",
+      "note": "원래 손으로 만질 수 있다는 뜻으로, 막연한 약속이 아니라 분명히 확인되는 결과를 말할 때 씁니다. 업무 글과 발표에서 자주 쓰이는 약간 격식 있는 말입니다. concrete가 ‘구체적인’에 가깝다면 tangible은 ‘체감할 수 있는’에 가깝습니다. 반대말은 intangible입니다.",
+      "colloc": [
+        "tangible benefits",
+        "tangible evidence of"
+      ],
+      "start": 57,
+      "end": 69,
+      "example": "After three months of physical therapy, she finally noticed a tangible improvement in her knee.",
+      "exampleKo": "석 달 동안 물리치료를 받은 끝에 그녀는 마침내 무릎이 눈에 띄게 나아진 것을 느꼈다.",
+      "homework": "새로 도입한 회의 방식이 실제로 어떤 효과를 냈는지 상사에게 보고하는 글을 tangible을 넣어 두 문장으로 써 보세요."
+    },
+    {
+      "word": "lose the plot",
+      "forms": [
+        "lose the plot",
+        "loses the plot",
+        "lost the plot",
+        "losing the plot"
+      ],
+      "ipa": "ˌluːz ðə ˈplɑːt",
+      "pos": "idiom",
+      "level": "C2",
+      "ko": "본래 목적을 잊고 갈피를 못 잡다; 정신이 나간 듯 행동하다",
+      "note": "이야기의 줄거리(plot)를 놓친다는 그림에서 나온 비격식 표현입니다. 영국 영어에서는 사람이 이성을 잃거나 엉뚱하게 군다는 뜻으로 많이 쓰고, 조직이나 정책이 핵심을 놓쳤다고 비판할 때도 씁니다. lose sight of보다 구어적이고 비판이 세므로 상대에게 직접 쓸 때는 주의해야 합니다.",
+      "colloc": [
+        "completely lose the plot",
+        "seem to have lost the plot"
+      ],
+      "start": 242,
+      "end": 250,
+      "example": "The wedding planning lost the plot when we spent a whole weekend arguing about napkins.",
+      "exampleKo": "냅킨 문제로 주말 내내 다투면서 결혼 준비는 완전히 산으로 가 버렸다.",
+      "homework": "처음에는 재미있던 드라마가 후반부에 엉뚱한 방향으로 흘러간 점을 비판하는 후기를 lose the plot을 넣어 써 보세요."
+    },
+    {
+      "word": "brace for",
+      "forms": [
+        "brace for",
+        "braces for",
+        "braced for",
+        "bracing for",
+        "brace myself for",
+        "brace yourself for",
+        "brace himself for",
+        "brace herself for",
+        "brace ourselves for",
+        "brace themselves for",
+        "braced myself for",
+        "braced himself for",
+        "braced herself for",
+        "braced ourselves for",
+        "braced themselves for",
+        "bracing myself for",
+        "bracing ourselves for",
+        "bracing themselves for"
+      ],
+      "ipa": "ˈbreɪs fɔːr",
+      "pos": "phrasal verb",
+      "level": "C1",
+      "ko": "(나쁜 일·충격에) 대비하다, 마음의 준비를 하다",
+      "note": "충격에 대비해 몸에 힘을 주고 버티는 동작에서 나온 말로, 뒤에는 폭풍, 손실, 나쁜 소식처럼 달갑지 않은 일이 옵니다. prepare for는 좋은 일에도 쓰지만 brace for에는 긴장과 걱정이 담깁니다. brace oneself for의 형태로도 자주 쓰며 뉴스에 많이 나옵니다.",
+      "colloc": [
+        "brace for impact",
+        "brace yourself for bad news"
+      ],
+      "start": 247,
+      "end": 254,
+      "example": "Coastal towns are bracing for the strongest storm of the season tonight.",
+      "exampleKo": "해안 마을들은 오늘 밤 이번 철 가장 강력한 폭풍에 대비하고 있다.",
+      "homework": "명절 연휴의 교통 체증을 앞두고 가족에게 단단히 각오하라고 말하는 메시지를 brace for를 넣어 써 보세요."
+    },
+    {
+      "word": "deter",
+      "forms": [
+        "deter",
+        "deters",
+        "deterred",
+        "deterring"
+      ],
+      "ipa": "dɪˈtɜːr",
+      "pos": "verb",
+      "level": "C1",
+      "ko": "(불이익·어려움을 떠올리게 해) 단념시키다, 그만두게 하다",
+      "note": "비용, 위험, 처벌 등이 부담스러워 어떤 행동을 하지 않게 만든다는 뜻의 격식체 동사입니다. ‘deter 사람 from -ing’와 수동태 be deterred by로 자주 씁니다. discourage가 의욕을 꺾는 데 초점이 있다면 deter는 결과가 두려워 행동을 막는다는 느낌이 강합니다. 명사는 deterrent입니다.",
+      "colloc": [
+        "deter someone from doing",
+        "be deterred by the cost"
+      ],
+      "start": 475,
+      "end": 487,
+      "example": "The long waiting list did not deter him from applying to the pottery class.",
+      "exampleKo": "대기자가 많았지만 그는 도예 수업 신청을 포기하지 않았다.",
+      "homework": "동네 공원에 쓰레기를 버리지 못하게 할 방법을 구청에 제안하는 글을 deter를 넣어 두세 문장으로 써 보세요."
+    },
+    {
+      "word": "herculean",
+      "forms": [
+        "herculean"
+      ],
+      "ipa": "ˌhɜːrkjəˈliːən",
+      "pos": "adjective",
+      "level": "C2",
+      "ko": "(일·노력이) 엄청난 힘이 드는, 초인적인",
+      "note": "그리스 신화의 영웅 헤라클레스에서 나온 말로, 보통 사람이 해내기 힘들 만큼 큰 노력이 필요하다는 뜻입니다. 주로 task, effort와 함께 쓰며 대문자 Herculean으로도 적습니다. huge나 enormous보다 문학적이고 과장된 느낌이 있어, 사소한 일에 쓰면 농담처럼 들립니다.",
+      "colloc": [
+        "a herculean task",
+        "a herculean effort"
+      ],
+      "start": 497,
+      "end": 509,
+      "example": "Getting three toddlers dressed and out the door by eight is a herculean task.",
+      "exampleKo": "어린아이 셋에게 옷을 입혀 8시까지 집을 나서는 것은 그야말로 초인적인 일이다.",
+      "homework": "수십 년 동안 쌓인 부모님 댁 창고의 짐을 하루 만에 정리한 일을 herculean을 넣어 묘사해 보세요."
+    }
+  ],
+  "finalTask": "오늘 단어 중 3개 이상을 넣어, 처음에는 돈이 많이 들지만 길게 보면 이득이라고 생각하는 선택(예: 운동, 좋은 가전제품, 자격증 공부) 하나를 골라 망설이는 친구를 설득하는 글을 4~5문장으로 써 보세요."
+}
