@@ -1,0 +1,131 @@
+{
+  "id": "2027-01-02",
+  "topic": "과학·언어",
+  "level": "C1",
+  "video": {
+    "youtubeId": "qdA2RsUHUFA",
+    "title": "Can AI Show Us How Language Works?",
+    "speaker": "Jennifer Hu",
+    "channel": "TED",
+    "seconds": 780,
+    "transcriptUrl": "https://www.ted.com/talks/jennifer_hu_can_ai_show_us_how_language_works_nov_2026"
+  },
+  "why": "인지과학자인 연사가 AI 모델을 실험 대상으로 삼아 사람이 언어를 어떻게 배우는지 연구하는 방법을 소개합니다. 언어를 안다는 것이 무엇인지 생각해 보면서, 연구나 경험을 설명할 때 두루 쓸 수 있는 표현을 익힐 수 있습니다.",
+  "questions": [
+    "연사는 언어가 사람의 머릿속에서 작동하는 방식을 연구하기 어려운 이유를 무엇이라고 설명하나요?",
+    "AI에게 초록색 바다코끼리 그림을 부탁하면 어떤 엉뚱한 결과가 나올 수 있고, 연사는 그 원인을 무엇으로 보나요?",
+    "언어를 익히는 데 필요한 데이터의 양은 열 살 아이와 GPT-3 사이에 어떤 차이가 있고, 연사는 여기서 무엇을 이끌어 내나요?"
+  ],
+  "vocab": [
+    {
+      "word": "stumble across",
+      "forms": [
+        "stumble across",
+        "stumbles across",
+        "stumbled across",
+        "stumbling across"
+      ],
+      "ipa": "ˈstʌmbəl əˈkrɔːs",
+      "pos": "phrasal verb",
+      "level": "C1",
+      "ko": "우연히 발견하다, 뜻밖에 마주치다",
+      "note": "발이 걸려 비틀거리다(stumble)에서 나온 말로, 찾으려던 것이 아닌데 우연히 알게 되거나 발견했다는 뜻입니다. 격식에 크게 구애받지 않고 쓰며 stumble on, stumble upon도 같은 뜻입니다. come across와 비슷하지만 ‘정말 뜻밖이었다’는 느낌이 더 강합니다. find out과 달리 의도적인 조사에는 쓰지 않습니다.",
+      "colloc": [
+        "stumble across an old photo",
+        "stumble across the answer"
+      ],
+      "start": 333,
+      "end": 342,
+      "example": "While looking for a parking spot, we stumbled across a tiny bakery that sells amazing rye bread.",
+      "exampleKo": "주차할 자리를 찾다가 우리는 기막힌 호밀빵을 파는 작은 빵집을 우연히 발견했다.",
+      "homework": "이사 준비를 하며 서랍을 정리하다가 잊고 있던 옛 편지를 발견한 일을 stumble across를 넣어 두 문장으로 써 보세요."
+    },
+    {
+      "word": "blank slate",
+      "forms": [
+        "blank slate",
+        "blank slates"
+      ],
+      "ipa": "ˌblæŋk ˈsleɪt",
+      "pos": "noun phrase",
+      "level": "C2",
+      "ko": "백지상태(의 사람·사물), 아무것도 정해지지 않은 상태",
+      "note": "아무것도 쓰이지 않은 석판이라는 그림에서 나온 말로, 지식이나 선입견, 정해진 틀이 전혀 없는 상태를 가리킵니다. 사람의 타고난 본성을 논하는 글뿐 아니라 새 집, 새 직장 같은 일상 이야기에도 씁니다. 비슷한 clean slate는 과거의 잘못이나 빚을 지우고 새로 시작한다는 뜻이 강해 구별해야 합니다.",
+      "colloc": [
+        "start as a blank slate",
+        "treat something as a blank slate"
+      ],
+      "start": 475,
+      "end": 488,
+      "example": "The empty apartment was a blank slate, so they spent weeks debating paint colors.",
+      "exampleKo": "텅 빈 아파트는 백지나 다름없어서 그들은 몇 주 동안 페인트 색을 두고 의논했다.",
+      "homework": "경력이 전혀 없는 신입 사원을 뽑는 것의 장점을 동료에게 설명하는 글을 blank slate를 넣어 두세 문장으로 써 보세요."
+    },
+    {
+      "word": "wrinkle",
+      "forms": [
+        "wrinkle",
+        "wrinkles"
+      ],
+      "ipa": "ˈrɪŋkəl",
+      "pos": "noun",
+      "level": "C2",
+      "ko": "(계획·상황의) 예상 밖의 문제, 걸리는 점; 주름",
+      "note": "‘주름’이라는 기본 뜻에서 넓어져, 매끄럽게 진행되던 계획이나 설명에 끼어드는 골치 아픈 점을 가리킵니다. 약간 구어적이며 발표나 회의에서도 자연스럽습니다. problem보다 부드러워서 전체를 무너뜨릴 정도는 아니라는 느낌을 줍니다. 해결한다고 할 때는 iron out the wrinkles라고 합니다.",
+      "colloc": [
+        "iron out the wrinkles",
+        "add a new wrinkle to"
+      ],
+      "start": 629,
+      "end": 638,
+      "example": "The trip was all set, but there was one wrinkle: my passport had expired in March.",
+      "exampleKo": "여행 준비는 다 끝났는데 한 가지 문제가 있었다. 내 여권이 3월에 만료된 것이었다.",
+      "homework": "신제품 출시 일정은 거의 확정됐지만 포장재 납품이 늦어지고 있다고 팀에 알리는 메시지를 wrinkle을 넣어 써 보세요."
+    },
+    {
+      "word": "unprecedented",
+      "forms": [
+        "unprecedented",
+        "unprecedentedly"
+      ],
+      "ipa": "ʌnˈpresəˌdentɪd",
+      "pos": "adjective",
+      "level": "C1",
+      "ko": "전례 없는, 유례없는",
+      "note": "앞선 사례(precedent)가 없다는 뜻으로, 규모나 정도가 역사상 처음이라고 강조할 때 씁니다. 뉴스, 보고서, 연설에 자주 나오는 격식 있는 말이며 좋은 일과 나쁜 일에 모두 씁니다. unusual은 ‘드문’ 정도지만 unprecedented는 ‘한 번도 없던’이라는 뜻이라, 흔한 일에 쓰면 과장으로 들립니다.",
+      "colloc": [
+        "on an unprecedented scale",
+        "unprecedented demand for"
+      ],
+      "start": 723,
+      "end": 733,
+      "example": "The small library saw an unprecedented number of visitors after the author's surprise reading.",
+      "exampleKo": "그 작가가 깜짝 낭독회를 연 뒤 작은 도서관에는 유례없이 많은 방문객이 찾아왔다.",
+      "homework": "올여름의 기록적인 더위로 에어컨 수리 요청이 폭주했다는 짧은 뉴스 기사를 unprecedented를 넣어 써 보세요."
+    },
+    {
+      "word": "embed",
+      "forms": [
+        "embed",
+        "embeds",
+        "embedded",
+        "embedding"
+      ],
+      "ipa": "ɪmˈbed",
+      "pos": "verb",
+      "level": "C1",
+      "ko": "(단단히) 박아 넣다, 깊이 자리 잡게 하다; (영상 등을) 삽입하다",
+      "note": "무언가를 주변에 단단히 박아 넣는다는 뜻으로, 생각이나 관습, 기술이 쉽게 떼어 낼 수 없을 만큼 깊이 자리 잡았다고 말할 때 수동태 be embedded in으로 자주 씁니다. 중립적이거나 약간 격식 있는 말입니다. include가 단순히 포함한다는 뜻이라면 embed는 전체의 일부로 녹아들었다는 느낌을 줍니다.",
+      "colloc": [
+        "be deeply embedded in",
+        "embed a video in"
+      ],
+      "start": 731,
+      "end": 745,
+      "example": "Respect for elders is deeply embedded in the village's wedding customs.",
+      "exampleKo": "어른에 대한 존중은 그 마을의 혼례 풍습에 깊이 배어 있다.",
+      "homework": "우리 회사에 깊이 뿌리내린 야근 문화나 회식 문화 하나를 외국인 동료에게 설명하는 글을 embed를 넣어 써 보세요."
+    }
+  ],
+  "finalTask": "오늘 단어 중 3개 이상을 넣어, 새로운 것(예: 외국어, 악기, 요리)을 처음 배우게 된 계기와 배우는 도중에 부딪힌 뜻밖의 어려움, 그것을 어떻게 넘겼는지를 4~5문장으로 써 보세요."
+}
